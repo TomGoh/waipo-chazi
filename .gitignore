@@ -1,0 +1,38 @@
+# macOS
+.DS_Store
+
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcscmblueprint
+
+# XcodeGen 生成物（由 project.yml 重新生成）
+Tts.xcodeproj/
+Tts.xcworkspace/
+Tts/Support/Info.plist
+
+# CocoaPods（默认不用）
+Pods/
+
+# Swift Package Manager
+.swiftpm/
+.build/
+
+# Python 虚拟环境
+tools/.venv/
+tools/.mlvenv/
+__pycache__/
+*.pyc
+
+# 大体积下载/中间产物（可由脚本重建，不入库）
+# CC-CEDICT / Jun Da / jieba 原始数据
+tools/sources/
+# CASIA HWDB1.1 GNT（~2.3GB）
+tools/casia/
+# 解码后的 memmap + 训练权重（~1.7GB）
+tools/hccr/data/
+# sherpa-onnx 中文模型（探索用，~370MB）
+tools/tts_models/vits-melo-tts-zh_en/
+tools/tts_models/*.tar.bz2

@@ -1,0 +1,60 @@
+# XcodeGen 工程定义。生成步骤见 README.md：
+#   brew install xcodegen cocoapods
+#   xcodegen generate        # 生成 Tts.xcodeproj
+#   pod install              # 生成 Tts.xcworkspace（引入 ML Kit）
+#   open Tts.xcworkspace
+name: Tts
+options:
+  bundleIdPrefix: com.tomgoh
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: "6P845LKK26"  # K Dicter (haozewu47) 个人 Team，与钥匙串证书一致
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: "1"     # 1 = 仅 iPhone（外婆用 iPhone）
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+
+targets:
+  Tts:
+    type: application
+    platform: iOS
+    sources:
+      - path: Tts
+    info:
+      path: Tts/Support/Info.plist
+      properties:
+        CFBundleDisplayName: 外婆查字
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIRequiresFullScreen: true
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.tomgoh.popowrite
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        OTHER_LDFLAGS:
+          - "-lsqlite3"
+
+  TtsTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: TtsTests
+      - path: Tts/Resources/dictionary.sqlite   # 测试包内也带字典，便于离线断言
+    dependencies:
+      - target: Tts
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.tomgoh.popowrite.tests
